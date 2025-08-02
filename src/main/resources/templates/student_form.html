@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${pageTitle}">Add Student</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/4.6.2/css/bootstrap.min.css}" />
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <a class="navbar-brand fw-bold" th:href="@{/auth}">CodeMyth</a>
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav mr-auto">
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/students/all}">Student</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" th:href="@{/students/new}">Add</a>
+            </li>
+        </ul>
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link text-danger fw-semibold" th:href="@{/logout}">Logout</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Form -->
+<div class="container mt-5">
+    <h2 class="mb-4 text-center" th:text="${pageTitle}">Add Student</h2>
+
+    <form th:action="@{/students/save}" th:object="${student}" method="post" class="border p-4 rounded bg-light">
+        
+        <!-- 👇 Hidden ID field to handle edit properly -->
+        <input type="hidden" th:field="*{id}" />
+        
+        <div class="form-group mb-3">
+            <label for="name">Name</label>
+            <input type="text" th:field="*{name}" id="name" class="form-control" placeholder="Enter name" required />
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="email">Email</label>
+            <input type="email" th:field="*{email}" id="email" class="form-control" placeholder="Enter email" required />
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="department">Department</label>
+            <input type="text" th:field="*{department}" id="department" class="form-control" placeholder="Enter department" required />
+        </div>
+
+        <div class="form-group mb-4">
+            <label for="result">Result</label>
+            <select th:field="*{result}" id="result" class="form-control">
+                <option value="true">Pass</option>
+                <option value="false">Fail</option>
+            </select>
+        </div>
+
+        <div class="d-flex justify-content-between">
+            <button type="submit" class="btn btn-success">Save</button>
+            <a th:href="@{/students/all}" class="btn btn-secondary">Cancel</a>
+        </div>
+    </form>
+</div>
+
+<!-- Footer -->
+<div th:replace="fragments/footer :: footer"></div>
+
+<!-- Scripts -->
+<script th:src="@{/webjars/jquery/3.6.1/jquery.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/4.6.2/js/bootstrap.bundle.min.js}"></script>
+
+</body>
+</html>

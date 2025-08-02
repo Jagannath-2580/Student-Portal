@@ -1,0 +1,47 @@
+<header th:fragment="header">
+  <style>
+    .navbar-nav .nav-link:hover {
+      background-color: #0d6efd;
+      color: white !important;
+      border-radius: 0.375rem;
+      padding: 6px 12px;
+      transition: background-color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link.text-danger:hover {
+      background-color: #dc3545;
+      color: white !important;
+    }
+  </style>
+
+  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+    <div class="container-fluid">
+      <!-- CodeMyth Brand Logo/Link -->
+      <a class="navbar-brand fw-bold" th:href="@{/auth}">CodeMyth</a>
+
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#topNavbar"
+              aria-controls="topNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="topNavbar">
+        <!-- Main nav options -->
+        <ul class="navbar-nav me-auto mb-2 mb-md-0">
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/students/all}">Student</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" th:href="@{/students/new}">Add</a>
+          </li>
+        </ul>
+
+        <!-- Logout button on right -->
+        <ul class="navbar-nav ms-auto mb-2 mb-md-0">
+          <li class="nav-item">
+            <a class="nav-link text-danger fw-semibold" th:href="@{/logout}">Logout</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>

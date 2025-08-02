@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login & Register - CodeMyth</title>
+
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/4.6.2/css/bootstrap.min.css}" />
+  <link rel="stylesheet" th:href="@{/css/style.css}" />
+
+  <style>
+    .container {
+      max-width: 500px;
+      margin-top: 40px;
+    }
+    .form-group label {
+      font-weight: 500;
+    }
+    .nav-tabs .nav-link.active {
+      font-weight: bold;
+      background-color: #0d6efd;
+      color: white !important;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-dark bg-dark">
+  <a class="navbar-brand" th:href="@{/}">CodeMyth</a>
+  <ul class="navbar-nav flex-row ml-auto">
+    <li class="nav-item mx-2">
+      <a class="nav-link text-white" th:href="@{/students/all}">Student</a>
+    </li>
+    <li class="nav-item mx-2">
+      <a class="nav-link text-white" th:href="@{/students/new}">Add</a>
+    </li>
+    <li class="nav-item mx-2">
+      <a class="nav-link text-white" th:href="@{/logout}">Logout</a>
+    </li>
+  </ul>
+</nav>
+
+<main class="container">
+  <h3 class="text-center mb-4">Welcome to <span class="text-primary">CodeMyth</span></h3>
+
+  <!-- Alerts -->
+  <div th:if="${registerSuccess}" class="alert alert-success text-center" th:text="${registerSuccess}"></div>
+  <div th:if="${param.error}" class="alert alert-danger text-center">Invalid username or password.</div> <!-- 🔧 param.error used -->
+  <div th:if="${param.logout}" class="alert alert-info text-center">You have been logged out.</div> <!-- 🔧 param.logout used -->
+  <div th:if="${registerError}" class="alert alert-danger text-center" th:text="${registerError}"></div>
+
+  <!-- Tabs for Login/Register -->
+  <ul class="nav nav-tabs" id="authTab" role="tablist">
+    <li class="nav-item">
+      <a class="nav-link active" id="login-tab" data-toggle="tab" href="#login" role="tab" aria-controls="login" aria-selected="true">Login</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" id="register-tab" data-toggle="tab" href="#register" role="tab" aria-controls="register" aria-selected="false">Register</a>
+    </li>
+  </ul>
+
+  <div class="tab-content mt-3" id="authTabContent">
+    <!-- Login Tab -->
+    <div class="tab-pane fade show active" id="login" role="tabpanel" aria-labelledby="login-tab">
+      <form th:action="@{/login}" method="post"> <!-- 🔧 no controller needed for /login -->
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <input type="text" name="username" id="login-username" class="form-control" placeholder="Enter username" required />
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" name="password" id="login-password" class="form-control" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block mt-3">Login</button>
+      </form>
+    </div>
+
+    <!-- Register Tab -->
+    <div class="tab-pane fade" id="register" role="tabpanel" aria-labelledby="register-tab">
+      <form th:action="@{/register}" th:object="${user}" method="post">
+        <div class="form-group">
+          <label for="register-username">Username</label>
+          <input type="text" id="register-username" th:field="*{username}" class="form-control" placeholder="Enter username" required />
+        </div>
+        <div class="form-group">
+          <label for="register-email">Email</label>
+          <input type="email" id="register-email" th:field="*{email}" class="form-control" placeholder="Enter email" required />
+        </div>
+        <div class="form-group">
+          <label for="register-password">Password</label>
+          <input type="password" id="register-password" th:field="*{password}" class="form-control" placeholder="Create password" required />
+        </div>
+        <button type="submit" class="btn btn-success btn-block mt-3">Create Account</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<!-- Scripts -->
+<script th:src="@{/webjars/jquery/3.6.1/jquery.min.js}"></script>
+<script th:src="@{/webjars/bootstrap/4.6.2/js/bootstrap.bundle.min.js}"></script>
+
+<!-- Auto-show Register Tab if needed -->
+<script th:inline="javascript">
+/*<![CDATA[*/
+  let showRegister = /*[[${registerSuccess != null || registerError != null}]]*/ false;
+  if (showRegister) {
+    $('#register-tab').tab('show');
+  } else {
+    $('#login-tab').tab('show');
+  }
+/*]]>*/
+</script>
+
+</body>
+</html>
